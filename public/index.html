@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Azure Voice Live WebRTC Sample</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Azure Voice Live WebRTC Sample</h1>
+      <p>
+        Start a local signaling WebSocket, grant microphone access, and talk to the Voice Live API over WebRTC.
+      </p>
+
+      <section class="panel">
+        <label for="instructions">Instructions</label>
+        <textarea id="instructions" rows="3">You are a helpful AI assistant responding in natural, engaging language.</textarea>
+
+        <label for="connectionType">Connection</label>
+        <select id="connectionType">
+          <option value="model" selected>GPT model</option>
+          <option value="agent">Foundry agent</option>
+        </select>
+
+        <div id="modelSettings">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="gpt-realtime" selected>GPT realtime</option>
+            <option value="gpt-4.1">GPT-4.1</option>
+          </select>
+        </div>
+
+        <div id="agentSettings" class="hidden">
+          <label for="agentId">Agent ID or name</label>
+          <input id="agentId" value="promptagent">
+
+          <label for="projectId">Project ID</label>
+          <input id="projectId" placeholder="Azure AI Foundry project ID">
+        </div>
+        <p class="hint">
+          This sample uses the WebRTC <code>voice-live/realtime/calls</code> endpoint with either <code>model</code> or <code>agent_id</code>/<code>project_id</code>.
+        </p>
+
+        <label for="voice">Voice name</label>
+        <select id="voice">
+          <option value="openai|marin" selected>Marin</option>
+          <option value="azure-standard|en-US-Ava:DragonHDLatestNeural">en-US Ava HD</option>
+          <option value="azure-standard|en-US-Emma:DragonHDLatestNeural">en-US Emma HD</option>
+        </select>
+        <p class="hint">
+          This WebRTC session requests the selected voice. To switch during a session, change the voice and click Apply settings; Azure may reject switching between OpenAI and Azure voice types.
+        </p>
+
+        <div class="actions">
+          <button id="start">Start session</button>
+          <button id="applySettings" disabled>Apply settings</button>
+          <button id="stop" disabled>Stop session</button>
+        </div>
+      </section>
+
+      <section class="status-grid">
+        <div>
+          <h2>Status</h2>
+          <pre id="status">Idle</pre>
+        </div>
+        <div>
+          <h2>Transcript</h2>
+          <pre id="transcript"></pre>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>Logs</h2>
+          <button id="copyLogs" type="button">Copy logs</button>
+        </div>
+        <pre id="events"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js?v=webrtc-emma-voice-20260517-0752"></script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.panel,
+.status-grid > div,
+section:last-child {
+  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+  border-radius: 12px;
+  padding: 16px;
+  margin-block: 18px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-block: 12px 6px;
+}
+
+textarea,
+input,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+  border-radius: 8px;
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+}
+
+.hidden {
+  display: none;
+}
+
+.hint {
+  margin-block: 8px 0;
+  color: color-mix(in srgb, CanvasText 70%, transparent);
+  font-size: 0.92rem;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+pre {
+  overflow: auto;
+  min-height: 120px;
+  max-height: 360px;
+  padding: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, CanvasText 8%, transparent);
+  white-space: pre-wrap;
+}
